@@ -19,7 +19,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from model_utils import load_classifier, SquarePad, DEVICE
 
 # Constants
-DATA_DIR = '../../data/adverserial/dataset' # Adjusted path relative to src/adverserialAttack
+DATA_DIR = '../../data/adverserial/dataset'
 MODEL_PATH = '../../models/best_classifier.pth'
 RESULTS_CSV = 'analysis_results.csv'
 RESULTS_JSON = 'analysis_results.json'
@@ -127,7 +127,7 @@ def simba_attack(model, images, labels, eps=0.2, max_iters=50):
             logits_minus = model(img_minus)
             loss_minus = F.cross_entropy(logits_minus, labels, reduction='none')
         
-        # Greedy update: choose direction that maximizes loss
+        # choose direction that maximizes loss
         update_plus = loss_plus > loss_curr
         update_minus = (loss_minus > loss_curr) & (loss_minus > loss_plus)
         
