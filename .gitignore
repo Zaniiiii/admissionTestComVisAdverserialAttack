@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+
+# Project Data & Models
+inputVideo/
+outputVideo/
+
+# Ignore all videos in root just in case
+*.mp4
+*.avi
+
+# Dataset
+src/**/__pycache__/
+src/adverserialAttack/__pycache__/
