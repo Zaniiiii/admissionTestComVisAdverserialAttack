@@ -77,11 +77,17 @@ def fgsm_attack(model, images, labels, eps=0.03):
     perturbed_image = torch.clamp(perturbed_image, 0, 1) 
     return perturbed_image
 
-def pgd_attack(model, images, labels, eps=0.03, alpha=0.01, steps=10):
+def pgd_attack(model, images, labels, eps=0.03, alpha=0.01, steps=10, random_start=True):
     images = images.clone().detach().to(DEVICE)
     labels = labels.clone().detach().to(DEVICE)
     original_images = images.clone().detach()
     
+    if random_start:
+        # Randomly perturb the image within [-eps, eps]
+        noise = torch.zeros_like(images).uniform_(-eps, eps).to(DEVICE)
+        images = images + noise
+        images = torch.clamp(images, 0, 1).detach()
+
     for _ in range(steps):
         images.requires_grad = True
         outputs = model(images)
@@ -96,7 +102,7 @@ def pgd_attack(model, images, labels, eps=0.03, alpha=0.01, steps=10):
     return images
 
 def bim_attack(model, images, labels, eps=0.03, alpha=0.005, steps=10):
-    return pgd_attack(model, images, labels, eps, alpha, steps)
+    return pgd_attack(model, images, labels, eps, alpha, steps, random_start=False)
 
 def simba_attack(model, images, labels, eps=0.2, max_iters=50):
     """
